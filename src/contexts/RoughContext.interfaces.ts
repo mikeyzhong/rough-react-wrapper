@@ -1,3 +1,4 @@
+import { ReactNode } from "react"
 import { RendererRefType, RendererType } from "./RoughContext.types"
 import { Config } from "roughjs/bin/core"
 
@@ -14,5 +15,5 @@ export interface RoughProviderProps {
     height?: number
     config?: Config
     renderer?: RendererType
-    children?: JSX.Element
+    children?: ReactNode
 }
