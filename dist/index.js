@@ -4,8 +4,7 @@
 Object.defineProperty(exports, '__esModule', { value: true });
 
 var React = require('react');
-var svg = require('roughjs/bin/svg');
-var canvas = require('roughjs/bin/canvas');
+var rough = require('roughjs');
 
 function _interopNamespaceDefault(e) {
     var n = Object.create(null);
@@ -250,6 +249,8 @@ function useDeepCompareEffect(callback, dependencies) {
   return React__namespace.useEffect(callback, useDeepCompareMemoize(dependencies));
 }
 
+// Import the roughjs root entry, not roughjs/bin/*: the bin files are ESM with
+// extensionless relative imports and fail to load in native Node ESM consumers.
 function Renderer(_a) {
     var render = _a.render;
     var _b = useRoughContext(), ref = _b.ref, config = _b.config, width = _b.width, height = _b.height, type = _b.type;
@@ -266,7 +267,7 @@ function Renderer(_a) {
         if (!rendererElement)
             return;
         if (type === "svg") {
-            var roughSvg = new svg.RoughSVG(rendererElement, config);
+            var roughSvg = rough.svg(rendererElement, config);
             var node_1 = render(roughSvg);
             rendererElement.appendChild(node_1);
             return function () {
@@ -274,7 +275,7 @@ function Renderer(_a) {
             };
         }
         else {
-            var roughCanvas = new canvas.RoughCanvas(rendererElement, config);
+            var roughCanvas = rough.canvas(rendererElement, config);
             render(roughCanvas);
         }
     }, [ref, config, render, type]);

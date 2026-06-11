@@ -1,7 +1,12 @@
 import React  from "react"
 import { RoughProvider } from "../../contexts/RoughContext"
 
-function ReactRough(props: object) {
+interface ReactRoughProps {
+    children?: React.ReactNode
+    [key: string]: any // For any additional props
+}
+
+function ReactRough(props: ReactRoughProps) {
     return (
         <RoughProvider {...props}/>
     )

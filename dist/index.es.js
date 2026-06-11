@@ -1,8 +1,7 @@
 'use client';
 import * as React from 'react';
 import React__default, { createContext, useContext, useRef, memo, useCallback } from 'react';
-import { RoughSVG } from 'roughjs/bin/svg';
-import { RoughCanvas } from 'roughjs/bin/canvas';
+import rough from 'roughjs';
 
 /******************************************************************************
 Copyright (c) Microsoft Corporation.
@@ -228,6 +227,8 @@ function useDeepCompareEffect(callback, dependencies) {
   return React.useEffect(callback, useDeepCompareMemoize(dependencies));
 }
 
+// Import the roughjs root entry, not roughjs/bin/*: the bin files are ESM with
+// extensionless relative imports and fail to load in native Node ESM consumers.
 function Renderer(_a) {
     var render = _a.render;
     var _b = useRoughContext(), ref = _b.ref, config = _b.config, width = _b.width, height = _b.height, type = _b.type;
@@ -244,7 +245,7 @@ function Renderer(_a) {
         if (!rendererElement)
             return;
         if (type === "svg") {
-            var roughSvg = new RoughSVG(rendererElement, config);
+            var roughSvg = rough.svg(rendererElement, config);
             var node_1 = render(roughSvg);
             rendererElement.appendChild(node_1);
             return function () {
@@ -252,7 +253,7 @@ function Renderer(_a) {
             };
         }
         else {
-            var roughCanvas = new RoughCanvas(rendererElement, config);
+            var roughCanvas = rough.canvas(rendererElement, config);
             render(roughCanvas);
         }
     }, [ref, config, render, type]);

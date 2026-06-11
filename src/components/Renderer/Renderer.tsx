@@ -1,5 +1,6 @@
-import { RoughSVG } from "roughjs/bin/svg"
-import { RoughCanvas } from "roughjs/bin/canvas"
+// Import the roughjs root entry, not roughjs/bin/*: the bin files are ESM with
+// extensionless relative imports and fail to load in native Node ESM consumers.
+import rough from "roughjs"
 import useDeepCompareEffect from "use-deep-compare-effect"
 import { useRoughContext } from "../../contexts"
 import { RendererProps } from "./Renderer.interfaces"
@@ -22,7 +23,7 @@ function Renderer({ render }: RendererProps): JSX.Element | null {
         if (!rendererElement) return
 
         if (type === "svg") {
-            const roughSvg = new RoughSVG(rendererElement as SVGSVGElement, config)
+            const roughSvg = rough.svg(rendererElement as SVGSVGElement, config)
             const node = render(roughSvg) as Node
             rendererElement.appendChild(node)
 
@@ -30,7 +31,7 @@ function Renderer({ render }: RendererProps): JSX.Element | null {
                 rendererElement.removeChild(node)
             }
         } else {
-            const roughCanvas = new RoughCanvas(rendererElement as HTMLCanvasElement, config)
+            const roughCanvas = rough.canvas(rendererElement as HTMLCanvasElement, config)
             render(roughCanvas)
         }
     }, [ref, config, render, type])
